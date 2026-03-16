@@ -11,7 +11,7 @@ const { isAuthenticated, isLoading, error } = useAuth0()
 <template>
   <div class="app-container">
     <div v-if="isLoading" class="loading-state">
-      <div class="loading-text">Loading...</div>
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
     </div>
 
     <div v-else-if="error" class="error-state">
@@ -29,7 +29,7 @@ const { isAuthenticated, isLoading, error } = useAuth0()
 
       <div v-else class="bg-surface-0 dark:bg-surface-950 px-6 py-20 md:px-12 lg:px-20">
         <div class="text-surface-700 dark:text-surface-100 text-center flex flex-col items-center gap-4">
-          <div class="text-surface-900 dark:text-surface-0 font-bold text-4xl leading-tight">Log in to access the video player</div>
+          <div class="text-surface-900 dark:text-surface-0 font-bold text-4xl leading-tight">{{ $t("logInToAccess") }}</div>
           <LoginButton />
         </div>
       </div>

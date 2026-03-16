@@ -15,6 +15,7 @@ const handleLogin = () => {
       class="button login"
       :disabled="isLoading"
   >
-    {{ isLoading ? 'Loading...' : 'Log In' }}
+    <i class="pi pi-spin pi-spinner" style="font-size: 2rem" v-if="isLoading"></i>
+    {{ $t("logIn") }}
   </Button>
 </template>

@@ -19,6 +19,7 @@ const handleLogout = () => {
       class="button logout"
       :disabled="isLoading"
   >
-    {{ isLoading ? 'Loading...' : 'Log Out' }}
+    <i class="pi pi-spin pi-spinner" style="font-size: 2rem" v-if="isLoading"></i>
+    {{ $t("logOut") }}
   </Button>
 </template>

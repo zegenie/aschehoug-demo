@@ -7,7 +7,7 @@ const { user, isAuthenticated, isLoading } = useAuth0()
 
 <template>
   <div v-if="isLoading" class="loading-text">
-    Loading profile...
+    <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
   </div>
   <div
       v-else-if="isAuthenticated && user"
