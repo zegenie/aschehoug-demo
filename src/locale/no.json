@@ -1,3 +1,8 @@
 {
-  "hello": "Hei, {name}"
+  "logInToAccess": "Logg inn for å åpne video-velgeren",
+  "logIn": "Logg inn",
+  "logOut": "Logg ut",
+  "hello": "Hei, {name}",
+  "choose": "Velg en fil",
+  "chooseAgain": "Velg en annen fil"
 }

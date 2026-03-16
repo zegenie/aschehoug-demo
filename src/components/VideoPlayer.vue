@@ -1,19 +1,30 @@
 <script setup lang="ts">
-import { VideoPlayer } from '@videojs-player/vue'
-import 'video.js/dist/video-js.css'
+import { ref } from 'vue'
+import { FileUpload } from "primevue";
+import type { FileUploadSelectEvent } from "primevue";
+const videoSrc = ref('')
+const videoSource = ref<string | ArrayBuffer | null | undefined>(null)
 
+const onFileSelect = (event: FileUploadSelectEvent): void => {
+  const file = event.files[0]
+  videoSrc.value = URL.createObjectURL(file)
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    videoSource.value = e.target?.result
+  };
+  reader.readAsDataURL(file);
+}
 </script>
 
 <template>
-  <VideoPlayer
-      src="/your-path/video.mp4"
-      poster="/your-path/poster.jpg"
+  <video
+      v-if="videoSrc"
+      :src="videoSrc"
       controls
       :loop="true"
-      :volume="0.6"
+      width="600"
   />
+  <div class="card flex flex-col items-center gap-6">
+    <FileUpload mode="basic" customUpload @select="onFileSelect" auto severity="secondary" class="p-button-outlined" :chooseLabel="videoSrc ? $t('chooseAgain') : $t('choose')" />
+  </div>
 </template>
-
-<style scoped>
-
-</style>
